@@ -346,9 +346,9 @@ diarrhea(function(err, results) {
 });
 ```
 
-### Using Diarrhea Class
+### Using ModClean Class
 ```js
-const Diarrhea = require('diarrhea').Diarrhea;
+const ModClean = require('diarrhea').ModClean;
 
 let options = {
     // set the patterns to use
