@@ -1,39 +1,39 @@
-ModClean can be installed globally, which will provide access to the CLI Utility. The provided CLI allows you to run ModClean without needing to write any code. Most of the configuration options from the programmatic API are available as options/flags.
+Diarrhea can be installed globally, which will provide access to the CLI Utility. The provided CLI allows you to run Diarrhea without needing to write any code. Most of the configuration options from the programmatic API are available as options/flags.
 
 ## Install
 
 ```bash
-npm install -g modclean
+npm install -g diarrhea
 ```
 
 ## Usage
 
-    modclean [-tsiPevrkhV] [-p, --path=string] [-D, --modules-dir=string] [-n, --patterns=list] [-a, --additional-patterns=list] [-I, --ignore=list]
+    diarrhea [-tsiPevrkhV] [-p, --path=string] [-D, --modules-dir=string] [-n, --patterns=list] [-a, --additional-patterns=list] [-I, --ignore=list]
 
 ### Options
 
 #### -p [path], --path [string]
-Provide a different path to run ModClean in. By default, it uses `process.cwd()`. The path **must** be in a directory that contains a `node_modules` directory.
+Provide a different path to run Diarrhea in. By default, it uses `process.cwd()`. The path **must** be in a directory that contains a `node_modules` directory.
 
 #### -D, --modules-dir [string]
 Change the default modules directory name. Default is `node_modules`.
 
 #### -n, --patterns [list]
 Specify which pattern plugins/rules to use. Separate multiple groups by a single comma (no spaces). Default is `default:safe`. 
-Example: `modclean -n default:safe,default:caution`
+Example: `diarrhea -n default:safe,default:caution`
 
 #### -a, --additional-patterns [list]
 Specify custom glob patterns to be included in the search.  
-Example: `modclean --additional-patterns="*history,*.html,.config"`
+Example: `diarrhea --additional-patterns="*history,*.html,.config"`
 
 #### -I, --ignore [list]
 Comma-separated list of glob patterns to ignore during cleaning. Useful when a pattern matches a module name you do not want removed.  
-Example: `modclean --ignore="validate-npm-package-license,*history*"`
+Example: `diarrhea --ignore="validate-npm-package-license,*history*"`
 
 ### Flags
 
 #### -t, --test
-Run in test mode which will do everything ModClean does except delete the files. It's good practice to run this first to analyze the files that will be deleted.
+Run in test mode which will do everything Diarrhea does except delete the files. It's good practice to run this first to analyze the files that will be deleted.
 
 #### -s, --case-sensitive
 When files are searched, they are searched using case sensitive matching. (ex. `README.md` pattern would not match `readme.md` files)
@@ -66,36 +66,36 @@ Run the utility immediately without displaying the warning.
 Show help/usage screen.
 
 #### -V, --version
-Display the version of ModClean that is installed.
+Display the version of Diarrhea that is installed.
 
 ## Examples
 
 **Run with default options:**
 ```bash
-$ modclean
+$ diarrhea
 ```
 
 **Run with custom patterns and ignore lists:**
 ```bash
-$ modclean --patterns="default:safe,default:caution" --additional-patterns="*.xls?x,*.ppt?x,*.rtf" --ignore="validate-npm-license,readme*"
+$ diarrhea --patterns="default:safe,default:caution" --additional-patterns="*.xls?x,*.ppt?x,*.rtf" --ignore="validate-npm-license,readme*"
 ```
 
 **Run in a different cwd:**
 ```bash
-$ modclean -p /path/to/app
+$ diarrhea -p /path/to/app
 ```
 
 **Run with different modules folder name (ex. Bower):**
 ```bash
-$ modclean -D components
+$ diarrhea -D components
 ```
 
 **Run all patterns in test mode:**
 ```bash
-$ modclean -t --patterns="default:*"
+$ diarrhea -t --patterns="default:*"
 ```
 
 **Run with various options:**
 ```bash
-$ modclean -kie --no-dotfiles
+$ diarrhea -kie --no-dotfiles
 ```
