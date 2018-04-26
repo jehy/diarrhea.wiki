@@ -4,7 +4,7 @@ When Diarrhea is installed locally to your project, you gain access to the progr
 * [Usage](#usage)
     - [Options](#options)
     - [Module](#module)
-    - [Diarrhea Class](#diarrhea-class)
+    - [ModClean Class](#modclean-class)
         + [Methods](#methods)
         + [Properties](#properties)
         + [Events](#events)
@@ -84,14 +84,14 @@ Whether to run in test mode. If set to `true` everything will run (including all
 These are the methods and properties exported when calling `const diarrhea = require('diarrhea');`.
 
 #### diarrhea([options][,cb])
-Create a new `Diarrhea` instance. It's the same as calling `new diarrhea.Diarrhea()`. If a callback function is provided, it will automatically call the `clean()` method and therefore `clean()` should not be called manually. If you need to set event listeners, set the callback function in the `clean()` method instead.
+Create a new `ModClean` instance. It's the same as calling `new diarrhea.ModClean()`. If a callback function is provided, it will automatically call the `clean()` method and therefore `clean()` should not be called manually. If you need to set event listeners, set the callback function in the `clean()` method instead.
 
 | Argument  | Type     | Required? | Description                                                                                                            | Default |
 |-----------|----------|-----------|------------------------------------------------------------------------------------------------------------------------|---------|
 | `options` | Object   | No        | Optional options object to configure Diarrhea                                                                          | `{}`    |
 | `cb`      | Function | No        | Optional callback function to call once cleaning complete. If not provided, `clean()` will not be called automatically | `null`  |
 
-**Returns:** `new Diarrhea()`
+**Returns:** `new ModClean()`
 
 ```js
 const diarrhea = require('diarrhea');
@@ -108,23 +108,23 @@ diarrhea(function(err, results) {
 ```
 
 #### diarrhea.defaults
-*(Object)* - The default options used in all created Diarrhea instances. You may change the defaults at anytime if you will be creating multiple instances that need to use the same options.
+*(Object)* - The default options used in all created ModClean instances. You may change the defaults at anytime if you will be creating multiple instances that need to use the same options.
 
-#### diarrhea.Diarrhea([options][,cb])
-Access to the Diarrhea class constructor.
+#### diarrhea.ModClean([options][,cb])
+Access to the ModClean class constructor.
 
 ---
 
-## Diarrhea Class
+## ModClean Class
 You can gain access to the Diarrhea Class using the following example:
 
 ```js
-const Diarrhea = require('diarrhea').Diarrhea;
+const Diarrhea = require('diarrhea').ModClean;
 ```
 
 ### Methods
-#### Diarrhea([options][,cb])
-Create instance of the `Diarrhea` class. Must be called with `new`.
+#### ModClean([options][,cb])
+Create instance of the `ModClean` class. Must be called with `new`.
 
 | Argument  | Type     | Required? | Description                                                                                                            | Default |
 |-----------|----------|-----------|------------------------------------------------------------------------------------------------------------------------|---------|
@@ -134,10 +134,10 @@ Create instance of the `Diarrhea` class. Must be called with `new`.
 **Returns:** `this`
 
 ```js
-const Diarrhea = require('diarrhea').Diarrhea;
+const ModClean = require('diarrhea').ModClean;
     
 // Create new instance
-let MC = new Diarrhea();
+let MC = new ModClean();
 ```
 
 #### clean([cb])
