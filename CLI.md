@@ -47,6 +47,9 @@ Turns off the progress bar when files are being deleted.
 #### --no-dirs
 Do not delete directories, only files.
 
+#### --root
+Search in project root, not in mode_modules (ca be use with `--ignore=node_modules/**`)
+
 #### --no-dotfiles
 Exclude dot files from being deleted.
 
