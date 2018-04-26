@@ -1,10 +1,10 @@
-When ModClean is installed locally to your project, you gain access to the programmatic API. Using the API allows for further customization of how ModClean works and allows you to integrate it into your build/CI process.
+When Diarrhea is installed locally to your project, you gain access to the programmatic API. Using the API allows for further customization of how Diarrhea works and allows you to integrate it into your build/CI process.
 
 * [Install](#install)
 * [Usage](#usage)
     - [Options](#options)
     - [Module](#module)
-    - [ModClean Class](#modclean-class)
+    - [Diarrhea Class](#diarrhea-class)
         + [Methods](#methods)
         + [Properties](#properties)
         + [Events](#events)
@@ -14,25 +14,25 @@ When ModClean is installed locally to your project, you gain access to the progr
 # Install
 
 ```bash
-npm install modclean --save-dev
+npm install diarrhea --save-dev
 ```
 
 # Usage
 
 ```js
-const modclean = require('modclean');
+const diarrhea = require('diarrhea');
 ```
 
 ## Options
-The options below can be used to modify how ModClean works.
+The options below can be used to modify how Diarrhea works.
 
 #### cwd
 *(String)* **Default:** `process.cwd()`  
-The path in which ModClean should recursively search through to find files to remove. If the path does not end with `options.modulesDir`, it will be appended to the path, allowing this script to run in the parent directory.
+The path in which Diarrhea should recursively search through to find files to remove. If the path does not end with `options.modulesDir`, it will be appended to the path, allowing this script to run in the parent directory.
 
 #### patterns
 *(Array[string])* **Default** `["default:safe"]`  
-Patterns plugins/rules to use. Each value is either the full plugin module name (ex. `modclean-patterns-pluginname`) or just the last section of the module name (ex. `pluginname`). Plugins will usually have different rules to use, you can specify the rule name by appending a colon ':' and the rule name (ex. `pluginname:rule`). If a rule name is not provided, it will load the first rule found on the plugin. If you want to use all rules, you can use an asterisk as the rule name (ex. `pluginname:*`). By default, [modclean-patterns-default](https://github.com/ModClean/modclean-patterns-default) is included. If you want to create your own plugin, see [Custom Patterns Plugins](https://github.com/ModClean/modclean/wiki/Custom-Pattern-Plugins).
+Patterns plugins/rules to use. Each value is either the full plugin module name (ex. `diarrhea-patterns-pluginname`) or just the last section of the module name (ex. `pluginname`). Plugins will usually have different rules to use, you can specify the rule name by appending a colon ':' and the rule name (ex. `pluginname:rule`). If a rule name is not provided, it will load the first rule found on the plugin. If you want to use all rules, you can use an asterisk as the rule name (ex. `pluginname:*`). By default, [diarrhea-patterns-default](https://github.com/Diarrhea/diarrhea-patterns-default) is included. If you want to create your own plugin, see [Custom Patterns Plugins](https://github.com/Diarrhea/diarrhea/wiki/Custom-Pattern-Plugins).
 
 #### additionalPatterns
 *(Array[string])* **Default** `[]`
@@ -81,22 +81,22 @@ Whether to run in test mode. If set to `true` everything will run (including all
 ---
 
 ## Module
-These are the methods and properties exported when calling `const modclean = require('modclean');`.
+These are the methods and properties exported when calling `const diarrhea = require('diarrhea');`.
 
-#### modclean([options][,cb])
-Create a new `ModClean` instance. It's the same as calling `new modclean.ModClean()`. If a callback function is provided, it will automatically call the `clean()` method and therefore `clean()` should not be called manually. If you need to set event listeners, set the callback function in the `clean()` method instead.
+#### diarrhea([options][,cb])
+Create a new `Diarrhea` instance. It's the same as calling `new diarrhea.Diarrhea()`. If a callback function is provided, it will automatically call the `clean()` method and therefore `clean()` should not be called manually. If you need to set event listeners, set the callback function in the `clean()` method instead.
 
 | Argument  | Type     | Required? | Description                                                                                                            | Default |
 |-----------|----------|-----------|------------------------------------------------------------------------------------------------------------------------|---------|
-| `options` | Object   | No        | Optional options object to configure ModClean                                                                          | `{}`    |
+| `options` | Object   | No        | Optional options object to configure Diarrhea                                                                          | `{}`    |
 | `cb`      | Function | No        | Optional callback function to call once cleaning complete. If not provided, `clean()` will not be called automatically | `null`  |
 
-**Returns:** `new ModClean()`
+**Returns:** `new Diarrhea()`
 
 ```js
-const modclean = require('modclean');
+const diarrhea = require('diarrhea');
 
-modclean(function(err, results) {
+diarrhea(function(err, results) {
     // called once cleaning is complete.
     if(err) {
         console.error(err);
@@ -107,41 +107,41 @@ modclean(function(err, results) {
 });
 ```
 
-#### modclean.defaults
-*(Object)* - The default options used in all created ModClean instances. You may change the defaults at anytime if you will be creating multiple instances that need to use the same options.
+#### diarrhea.defaults
+*(Object)* - The default options used in all created Diarrhea instances. You may change the defaults at anytime if you will be creating multiple instances that need to use the same options.
 
-#### modclean.ModClean([options][,cb])
-Access to the ModClean class constructor.
+#### diarrhea.Diarrhea([options][,cb])
+Access to the Diarrhea class constructor.
 
 ---
 
-## ModClean Class
-You can gain access to the ModClean Class using the following example:
+## Diarrhea Class
+You can gain access to the Diarrhea Class using the following example:
 
 ```js
-const ModClean = require('modclean').ModClean;
+const Diarrhea = require('diarrhea').Diarrhea;
 ```
 
 ### Methods
-#### ModClean([options][,cb])
-Create instance of the `ModClean` class. Must be called with `new`.
+#### Diarrhea([options][,cb])
+Create instance of the `Diarrhea` class. Must be called with `new`.
 
 | Argument  | Type     | Required? | Description                                                                                                            | Default |
 |-----------|----------|-----------|------------------------------------------------------------------------------------------------------------------------|---------|
-| `options` | Object   | No        | Optional options object to configure ModClean                                                                          | `{}`    |
+| `options` | Object   | No        | Optional options object to configure Diarrhea                                                                          | `{}`    |
 | `cb`      | Function | No        | Optional callback function to call once cleaning complete. If not provided, `clean()` will not be called automatically | `null`  |
 
 **Returns:** `this`
 
 ```js
-const ModClean = require('modclean').ModClean;
+const Diarrhea = require('diarrhea').Diarrhea;
     
 // Create new instance
-let MC = new ModClean();
+let MC = new Diarrhea();
 ```
 
 #### clean([cb])
-Runs the ModClean process. Only needs to be called if a callback function is not provided to the `ModClean()` constructor.
+Runs the Diarrhea process. Only needs to be called if a callback function is not provided to the `Diarrhea()` constructor.
 
 | Argument | Type     | Required? | Description                                                                                                                                              | Default |
 |----------|----------|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
@@ -157,14 +157,14 @@ Finds all empty directories and deletes them from `options.cwd`.
 | `cb`     | Function | Yes       | Callback function to call once complete. Called with `err` (error message if one occurred) and `results` (array of directories deleted) |         |
 
 #### _find(cb)
-Internally used by ModClean to search for files based on the loaded patterns/rules.
+Internally used by Diarrhea to search for files based on the loaded patterns/rules.
 
 | Argument | Type     | Required? | Description                                                                                                                                 | Default |
 |----------|----------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------|---------|
 | `cb`     | Function | Yes       | Callback function to call once complete. Called with `err` (error message if one occurred) and `files` (array of file paths found) |         |
 
 #### _process(files, cb)
-Internally used by ModClean to process each of the files. The processing includes running `options.process` and then calling `_deleteFile()`.
+Internally used by Diarrhea to process each of the files. The processing includes running `options.process` and then calling `_deleteFile()`.
 
 | Argument | Type          | Required? | Description                                                                                                                                     | Default |
 |----------|---------------|-----------|-------------------------------------------------------------------------------------------------------------------------------------------------|---------|
@@ -172,7 +172,7 @@ Internally used by ModClean to process each of the files. The processing include
 | `cb`     | Function      | Yes       | Callback function to call once complete. Called with `err` (error message if one occurred) and `results` (array of file paths deleted) |         |
 
 #### _deleteFile(file, cb)
-Internally used by ModClean to delete a file at the given path.
+Internally used by Diarrhea to delete a file at the given path.
 
 | Argument | Type     | Required? | Description                                                                                                                                                                                                    | Default |
 |----------|----------|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
@@ -180,21 +180,21 @@ Internally used by ModClean to delete a file at the given path.
 | `cb`     | Function | Yes       | Callback function to call once complete. Called with `err` (error message if one occurred) and `files` (the file path deleted). The callback will not receive an error if `options.errorHalt = false` |         |
 
 #### _findEmptyDirs(cb)
-Internally used by ModClean to find all empty directories within `options.cwd`.
+Internally used by Diarrhea to find all empty directories within `options.cwd`.
 
 | Argument | Type     | Required? | Description                                                                                                                           | Default |
 |----------|----------|-----------|---------------------------------------------------------------------------------------------------------------------------------------|---------|
 | `cb`     | Function | Yes       | Callback function to call once complete. Called with `err` (error message if one occurred) and `results` (array of directories found) |         |
 
 #### _removeEmptyDirs(dirs, cb)
-Internally used by ModClean to delete all empty directories provided.
+Internally used by Diarrhea to delete all empty directories provided.
 
 | Argument | Type     | Required? | Description                                                                                                                             | Default |
 |----------|----------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------|---------|
 | `cb`     | Function | Yes       | Callback function to call once complete. Called with `err` (error message if one occurred) and `results` (array of directories deleted) |         |
 
 #### on(event, fn)
-Creates an event handler on the ModClean instance using `EventEmitter`.
+Creates an event handler on the Diarrhea instance using `EventEmitter`.
 
 | Argument | Type     | Required? | Description                                           | Default |
 |----------|----------|-----------|-------------------------------------------------------|---------|
@@ -206,7 +206,7 @@ Creates an event handler on the ModClean instance using `EventEmitter`.
 ### Properties
 #### options
 **Type:** Object  
-Compiled options object used by the ModClean instance.
+Compiled options object used by the Diarrhea instance.
 
 #### errors
 **Type:** Array  
@@ -215,14 +215,14 @@ Array of error objects that contains all errors encountered during the process.
 
 
 ### Events
-The following events are emitted from the `ModClean` instance.
+The following events are emitted from the `Diarrhea` instance.
 
 #### start
 Emitted at the beginning of `clean()`.
 
 | Argument | Type     | Description                        |
 |----------|----------|------------------------------------|
-| `inst`   | ModClean | Access to the instance of ModClean |
+| `inst`   | Diarrhea | Access to the instance of Diarrhea |
 
 #### beforeFind
 Emitted before `_find()` function starts.
@@ -261,7 +261,7 @@ Emitted once processing and deletion of files has completed by the `_process()` 
 | `results` | Array[String] | List of file paths that were successfully removed |
 
 #### complete
-Emitted once the entire ModClean process has completed before calling the main callback function.
+Emitted once the entire Diarrhea process has completed before calling the main callback function.
 
 | Argument  | Type          | Description                                       |
 |-----------|---------------|---------------------------------------------------|
@@ -318,7 +318,7 @@ Emitted if an error occurred while deleting an empty directory.
 
 
 ### Error Object
-New in ModClean 2.1.0, errors are now stored in a new format on the class instance for later reference. The new format is also emitted out through the specific error events, but not through callback functions.
+New in Diarrhea 2.1.0, errors are now stored in a new format on the class instance for later reference. The new format is also emitted out through the specific error events, but not through callback functions.
 
 ```js
 {
@@ -333,22 +333,22 @@ By default, all error objects will contain the properties `error` which will equ
 ---
 
 ## Examples
-The folllowing examples will help you get started using the API. If you want to see a real-world example, see the source of the [CLI](https://github.com/ModClean/modclean/blob/master/bin/modclean.js).
+The folllowing examples will help you get started using the API. If you want to see a real-world example, see the source of the [CLI](https://github.com/Diarrhea/diarrhea/blob/master/bin/diarrhea.js).
 
 ### Using Shortcut
 ```js
-const modclean = require('modclean');
+const diarrhea = require('diarrhea');
 
-modclean(function(err, results) {
+diarrhea(function(err, results) {
     if(err) return console.error(err);
     
     console.log(`Successfully removed ${results.length} files/folders from the project`);
 });
 ```
 
-### Using ModClean Class
+### Using Diarrhea Class
 ```js
-const ModClean = require('modclean').ModClean;
+const Diarrhea = require('diarrhea').Diarrhea;
 
 let options = {
     // set the patterns to use
@@ -364,7 +364,7 @@ let options = {
 };
 
 // If you pass a callback, it will automatically call `clean()`
-let mc = new ModClean(options);
+let mc = new Diarrhea(options);
 
 // Log errors
 mc.on('error', function(err) {
@@ -400,13 +400,13 @@ mc.clean(function(err, results) {
 ### Advanced Usage
 ```js
 const path = require('path');
-const ModClean = require('modclean').ModClean;
+const Diarrhea = require('diarrhea').Diarrhea;
     
-let mc = new ModClean({
+let mc = new Diarrhea({
     // Define a custom path
     cwd: path.join(process.cwd(), 'myApp/node/node_modules'),
     // Only delete patterns.safe patterns along with html and png files
-    patterns: [modclean.patterns.safe, '*.html', '*.png'],
+    patterns: [diarrhea.patterns.safe, '*.html', '*.png'],
     // Run in test mode so no files are deleted
     test: true
 });
